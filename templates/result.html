@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student Results</h2>
+<br>
+
+<a href="/export_results" class="btn btn-success mb-3">
+    Export Results to Excel
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Student</th>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>Grade</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for mark in marks %}
+
+    <tr>
+
+        <td>{{ mark.student.name }}</td>
+
+        <td>{{ mark.subject.subject_name }}</td>
+
+        <td>{{ mark.marks }}</td>
+
+        <td>
+            {% if mark.marks >= 90 %}
+                A+
+            {% elif mark.marks >= 80 %}
+                A
+            {% elif mark.marks >= 70 %}
+                B
+            {% elif mark.marks >= 60 %}
+                C
+            {% elif mark.marks >= 50 %}
+                D
+            {% else %}
+                F
+            {% endif %}
+        </td>
+
+        <td>
+            {% if mark.marks >= 50 %}
+                <span class="text-success">PASS</span>
+            {% else %}
+                <span class="text-danger">FAIL</span>
+            {% endif %}
+        </td>
+
+        <td>
+
+            <a href="/edit_mark/{{ mark.id }}" class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <br><br>
+
+            <a href="/delete_mark/{{ mark.id }}" class="btn btn-danger btn-sm">
+                Delete
+            </a>
+
+            <br><br>
+
+            <a href="/download_result/{{ mark.student_id }}" class="btn btn-primary btn-sm">
+                Download PDF
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+</table>
+
+{% endblock %}

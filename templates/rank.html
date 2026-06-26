@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Student Ranking</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Rank</th>
+            <th>Roll No</th>
+            <th>Name</th>
+            <th>Total Marks</th>
+            <th>Percentage</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for student in rankings %}
+
+    <tr>
+
+        <td>{{ loop.index }}</td>
+
+        <td>{{ student.roll_no }}</td>
+
+        <td>{{ student.name }}</td>
+
+        <td>{{ student.total_marks }}</td>
+
+        <td>{{ student.percentage }}%</td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Add Attendance</h2>
+
+<form method="POST">
+
+    <div class="mb-3">
+        <label>Student</label>
+
+        <select name="student_id" class="form-control" required>
+
+            {% for student in students %}
+                <option value="{{ student.id }}">
+                    {{ student.name }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Subject</label>
+
+        <select name="subject_id" class="form-control" required>
+
+            {% for subject in subjects %}
+                <option value="{{ subject.id }}">
+                    {{ subject.subject_name }}
+                </option>
+            {% endfor %}
+
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>Date</label>
+        <input type="date" name="date" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label>Status</label>
+
+        <select name="status" class="form-control">
+
+            <option>Present</option>
+            <option>Absent</option>
+
+        </select>
+    </div>
+
+    <button class="btn btn-success">
+        Save Attendance
+    </button>
+
+</form>
+
+{% endblock %}

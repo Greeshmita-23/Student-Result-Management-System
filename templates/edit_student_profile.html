@@ -1,0 +1,64 @@
+{% extends "student_base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg p-4">
+
+        <h2 class="mb-4">Edit Profile</h2>
+
+        <form method="POST" enctype="multipart/form-data">
+
+            <div class="mb-3">
+                <label>Name</label>
+                <input type="text"
+                       class="form-control"
+                       name="name"
+                       value="{{ student.name }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label>Email</label>
+                <input type="email"
+                       class="form-control"
+                       name="email"
+                       value="{{ student.email }}"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label>Department</label>
+                <input type="text"
+                       class="form-control"
+                       name="department"
+                       value="{{ student.department }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Semester</label>
+                <input type="text"
+                       class="form-control"
+                       name="semester"
+                       value="{{ student.semester }}">
+            </div>
+
+            <div class="mb-3">
+                <label>Change Profile Photo</label>
+                <input type="file"
+                       class="form-control"
+                       name="photo">
+            </div>
+
+            <button class="btn btn-primary">
+                Update Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

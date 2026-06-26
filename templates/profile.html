@@ -1,0 +1,62 @@
+{% extends "student_base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Student Profile</h2>
+
+<div class="card shadow-lg p-4">
+
+    <div class="row">
+
+        <div class="col-md-3 text-center">
+
+            {% if student.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+                 class="rounded-circle border border-primary"
+                 width="180"
+                 height="180"
+                 style="object-fit:cover;">
+
+            {% else %}
+
+            <h5>No Photo</h5>
+
+            {% endif %}
+
+        </div>
+
+        <div class="col-md-9">
+
+            <h2>{{ student.name }}</h2>
+
+            <hr>
+
+            <p><strong>Roll Number :</strong> {{ student.roll_no }}</p>
+
+            <p><strong>Email :</strong> {{ student.email }}</p>
+
+            <p><strong>Department :</strong> {{ student.department }}</p>
+
+            <p><strong>Semester :</strong> {{ student.semester }}</p>
+
+            <p><strong>Total Subjects :</strong> {{ marks|length }}</p>
+
+            <p><strong>CGPA :</strong> {{ cgpa }}</p>
+
+            <p><strong>Percentage :</strong> {{ percentage }}%</p>
+
+        </div>
+
+        <hr>
+
+<a href="{{ url_for('edit_student_profile') }}"
+   class="btn btn-primary mt-3">
+    ✏ Edit Profile
+</a>
+
+    </div>
+
+</div>
+
+{% endblock %}

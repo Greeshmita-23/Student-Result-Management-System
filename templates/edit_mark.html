@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h2>Edit Marks</h2>
+
+<form method="POST">
+
+<label>Marks</label>
+
+<input
+type="number"
+name="marks"
+class="form-control"
+value="{{mark.marks}}"
+required>
+
+<br>
+
+<button class="btn btn-success">
+
+Update Marks
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Student CGPA Report</h2>
+
+<br>
+
+<div class="card p-4">
+
+    <h4>{{ student.name }}</h4>
+
+    <p><strong>Roll No:</strong> {{ student.roll_no }}</p>
+
+    <p><strong>Department:</strong> {{ student.department }}</p>
+
+    <p><strong>Semester:</strong> {{ student.semester }}</p>
+
+</div>
+
+<br>
+
+<table class="table table-bordered">
+
+<tr>
+
+    <th>Subject</th>
+    <th>Marks</th>
+    <th>Credits</th>
+
+</tr>
+
+{% for mark in marks %}
+
+<tr>
+
+    <td>{{ mark.subject.subject_name }}</td>
+    <td>{{ mark.marks }}</td>
+    <td>{{ mark.subject.credits }}</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+<br>
+
+<div class="alert alert-success">
+
+<h3>CGPA : {{ cgpa }}</h3>
+
+<h4>Percentage : {{ percentage }}%</h4>
+
+</div>
+
+<a href="/students" class="btn btn-primary">
+Back
+</a>
+
+{% endblock %}

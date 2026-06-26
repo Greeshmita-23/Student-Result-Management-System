@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="card p-4">
+
+<h2>Add Subject</h2>
+
+<form method="POST">
+
+<div class="mb-3">
+
+<label>Subject Code</label>
+
+<input
+type="text"
+name="subject_code"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Subject Name</label>
+
+<input
+type="text"
+name="subject_name"
+class="form-control"
+required>
+
+</div>
+
+<div class="mb-3">
+
+<label>Credits</label>
+
+<input
+type="number"
+name="credits"
+class="form-control"
+required>
+
+</div>
+
+<button class="btn btn-success">
+
+Add Subject
+
+</button>
+
+</form>
+
+</div>
+
+{% endblock %}

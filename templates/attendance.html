@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Attendance Management</h2>
+
+<form method="GET" action="{{ url_for('attendance') }}" class="mb-3">
+
+    <div class="row">
+
+        <div class="col-md-4">
+
+            <input
+                type="text"
+                name="search"
+                class="form-control"
+                placeholder="Search Student Name"
+                value="{{ search or '' }}"
+            >
+
+        </div>
+
+        <div class="col-md-2">
+
+            <button class="btn btn-success">
+                Search
+            </button>
+
+            <a href="{{ url_for('attendance') }}"
+               class="btn btn-secondary">
+                Reset
+            </a>
+
+        </div>
+
+    </div>
+
+</form>
+
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white shadow text-center p-3">
+            <h5>Total Records</h5>
+            <h2>{{ total_records }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white shadow text-center p-3">
+            <h5>Present</h5>
+            <h2>{{ present_count }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-danger text-white shadow text-center p-3">
+            <h5>Absent</h5>
+            <h2>{{ absent_count }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<a href="{{ url_for('add_attendance') }}" class="btn btn-primary mb-3">
+    + Add Attendance
+</a>
+
+<a href="{{ url_for('export_attendance') }}"
+   class="btn btn-success mb-3">
+    Export Excel
+</a>
+
+<a href="{{ url_for('attendance_pdf') }}"
+   class="btn btn-danger mb-3">
+    Download PDF
+</a>
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Student</th>
+            <th>Subject</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for a in attendance %}
+
+    <tr>
+
+        <td>{{ a.student.name }}</td>
+        <td>{{ a.subject.subject_name }}</td>
+        <td>{{ a.date }}</td>
+
+        <td>
+            {% if a.status == "Present" %}
+                <span class="badge bg-success">Present</span>
+            {% else %}
+                <span class="badge bg-danger">Absent</span>
+            {% endif %}
+        </td>
+
+        <td>
+
+            <a href="{{ url_for('edit_attendance', id=a.id) }}"
+               class="btn btn-warning btn-sm">
+                Edit
+            </a>
+
+            <a href="{{ url_for('delete_attendance', id=a.id) }}"
+               class="btn btn-danger btn-sm"
+               onclick="return confirm('Delete this attendance?')">
+                Delete
+            </a>
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+{% endblock %}

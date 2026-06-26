@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Edit Student</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#ecf0f1;
+}
+
+.container{
+    width:500px;
+    margin:auto;
+    margin-top:50px;
+    background:white;
+    padding:20px;
+    border-radius:8px;
+    box-shadow:0px 0px 10px gray;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+}
+
+button{
+    width:100%;
+    padding:10px;
+    margin-top:20px;
+    background:#28a745;
+    color:white;
+    border:none;
+    font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Edit Student</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="roll_no"
+value="{{student.roll_no}}"
+required>
+
+<input
+type="text"
+name="name"
+value="{{student.name}}"
+required>
+
+<input
+type="email"
+name="email"
+value="{{student.email}}">
+
+<input
+type="text"
+name="department"
+value="{{student.department}}">
+
+<input
+type="number"
+name="semester"
+value="{{student.semester}}">
+
+<button>Update Student</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

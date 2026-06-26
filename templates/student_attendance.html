@@ -1,0 +1,79 @@
+{% extends "student_base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">My Attendance</h2>
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+        <div class="card bg-primary text-white text-center p-3">
+            <h5>Total Classes</h5>
+            <h2>{{ total_classes }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-success text-white text-center p-3">
+            <h5>Present</h5>
+            <h2>{{ present }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-danger text-white text-center p-3">
+            <h5>Absent</h5>
+            <h2>{{ absent }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark text-center p-3">
+            <h5>Attendance %</h5>
+            <h2>{{ percentage }}%</h2>
+        </div>
+    </div>
+
+</div>
+
+<table class="table table-bordered">
+
+<thead class="table-dark">
+
+<tr>
+<th>Subject</th>
+<th>Date</th>
+<th>Status</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for a in attendance %}
+
+<tr>
+
+<td>{{ a.subject.subject_name }}</td>
+
+<td>{{ a.date }}</td>
+
+<td>
+
+{% if a.status=="Present" %}
+<span class="badge bg-success">Present</span>
+{% else %}
+<span class="badge bg-danger">Absent</span>
+{% endif %}
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+{% endblock %}

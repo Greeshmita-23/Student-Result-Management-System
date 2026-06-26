@@ -1,0 +1,298 @@
+{% extends "student_base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Welcome {{ student.name }}</h2>
+
+<div class="card shadow-lg p-4 mb-4">
+
+    <div class="row">
+
+        <!-- Student Photo -->
+        <div class="col-md-3 text-center">
+
+            {% if student.photo %}
+
+            <img src="{{ url_for('static', filename='uploads/' + student.photo) }}"
+                 class="img-fluid rounded-circle border border-primary"
+                 style="width:180px;height:180px;object-fit:cover;">
+
+            {% else %}
+
+            <img src="{{ url_for('static', filename='default.png') }}"
+                 class="img-fluid rounded-circle"
+                 style="width:180px;height:180px;">
+
+            {% endif %}
+
+        </div>
+
+        <!-- Student Details -->
+        <div class="col-md-9">
+
+            <h2>{{ student.name }}</h2>
+
+            <hr>
+
+            <p><strong>Roll Number:</strong> {{ student.roll_no }}</p>
+
+            <p><strong>Email:</strong> {{ student.email }}</p>
+
+            <p><strong>Department:</strong> {{ student.department }}</p>
+
+            <p><strong>Semester:</strong> {{ student.semester }}</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<h3>Your Marks</h3>
+
+<table class="table table-bordered table-striped">
+
+    <thead class="table-dark">
+        <tr>
+            <th>Subject</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for mark in marks %}
+
+    <tr>
+
+        <td>{{ mark.subject.subject_name }}</td>
+
+        <td>{{ mark.marks }}</td>
+
+        <td>
+
+            {% if mark.marks >= 90 %}
+                A+
+            {% elif mark.marks >= 80 %}
+                A
+            {% elif mark.marks >= 70 %}
+                B
+            {% elif mark.marks >= 60 %}
+                C
+            {% elif mark.marks >= 50 %}
+                D
+            {% else %}
+                F
+            {% endif %}
+
+        </td>
+
+        <td>
+
+            {% if mark.marks >= 50 %}
+                <span class="badge bg-success">PASS</span>
+            {% else %}
+                <span class="badge bg-danger">FAIL</span>
+            {% endif %}
+
+        </td>
+
+    </tr>
+
+    {% endfor %}
+
+    </tbody>
+
+</table>
+
+<!-- Overall Performance -->
+
+<div class="card mt-4 shadow p-4">
+
+    <h3>Overall Performance</h3>
+
+    <hr>
+
+    <h4>CGPA : {{ cgpa }}</h4>
+
+    <h4>Percentage : {{ percentage }}%</h4>
+
+</div>
+
+<div class="row mt-4">
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-primary text-white shadow text-center p-3">
+            <h5>Total Subjects</h5>
+            <h2>{{ total_subjects }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-success text-white shadow text-center p-3">
+            <h5>Total Marks</h5>
+            <h2>{{ total_marks }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-warning text-dark shadow text-center p-3">
+            <h5>Highest Marks</h5>
+            <h2>{{ highest_marks }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3 mb-3">
+        <div class="card bg-danger text-white shadow text-center p-3">
+            <h5>Passed Subjects</h5>
+            <h2>{{ pass_students }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<hr>
+
+<div class="card shadow p-4 mt-4">
+
+    <h3 class="mb-4">
+        Subject Wise Marks
+    </h3>
+
+    <canvas id="marksChart"></canvas>
+
+</div>
+
+<a href="{{ url_for('download_result', student_id=student.id) }}"
+   class="btn btn-success mt-3">
+    📄 Download Result PDF
+</a>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const labels = JSON.parse('{{ labels | tojson | safe }}');
+const values = JSON.parse('{{ values | tojson | safe }}');
+
+const ctx = document.getElementById("marksChart").getContext("2d");
+
+new Chart(ctx, {
+
+    type: "bar",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [{
+
+            label: "Marks",
+
+            data: values,
+
+            backgroundColor: [
+                "#0d6efd",
+                "#198754",
+                "#ffc107",
+                "#dc3545",
+                "#6610f2",
+                "#20c997"
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        scales: {
+
+            y: {
+
+                beginAtZero: true,
+                max: 100
+
+            }
+
+        }
+
+    }
+
+});
+
+</script>
+
+<hr>
+
+<div class="card shadow p-4 mt-4">
+
+    <h3 class="mb-4">
+        Pass vs Fail Analysis
+    </h3>
+
+    <div style="width:350px; margin:auto;">
+        <canvas id="pieChart"></canvas>
+    </div>
+
+</div>
+
+<script>
+
+const pieCtx = document.getElementById("pieChart").getContext("2d");
+
+new Chart(pieCtx, {
+
+    type: "pie",
+
+    data: {
+
+        labels: ["Pass", "Fail"],
+
+        datasets: [{
+
+            data: [
+                {{ pass_students }},
+                {{ fail_students }}
+            ],
+
+            backgroundColor: [
+                "#198754",
+                "#dc3545"
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true
+
+    }
+
+});
+
+<hr>
+
+<div class="card shadow p-4 mt-4 text-center">
+
+    <h3>🏆 Class Rank</h3>
+
+    <h1 class="display-4 text-primary">
+        {{ rank }}
+    </h1>
+
+    <p class="lead">
+        Out of {{ total_students }} Students
+    </p>
+
+</div>
+
+</script>
+
+{% endblock %}
+```
