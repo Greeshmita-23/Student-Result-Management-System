@@ -236,7 +236,7 @@ http://127.0.0.1:5000
 
 **Greeshmita Bhogadi**
 
-Bachelor of Technology – Computer Science & Cybersecurity
+Bachelor of Technology in Computer Science
 
 ---
 
