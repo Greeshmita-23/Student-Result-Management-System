@@ -220,6 +220,16 @@ http://127.0.0.1:5000
 
 ---
 
+---
+
+## 🏗️ Interactive Project Architecture
+
+Explore the interactive architecture diagram of my Student Result Management System, generated using GitDiagram.
+
+🔗 [View Interactive Architecture](https://gitdiagram.com/greeshmita-23/student-result-management-system)
+
+The diagram provides a visual overview of the application's structure, components, database integration, student management, academic records, and result processing.
+
 # ⭐ Future Improvements
 
 - Email Notifications
